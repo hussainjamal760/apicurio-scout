@@ -27,7 +27,7 @@ export default function ContributionForm({ onSubmit, isLoading, totalChecked = 1
   const handleInput = (name: 'title' | 'description', value: string) => {
     if (name === 'title') setTitle(value);
     if (name === 'description') setDescription(value);
-    
+
     if (errors[name]) {
       setErrors(prev => {
         const next = { ...prev };
@@ -39,7 +39,7 @@ export default function ContributionForm({ onSubmit, isLoading, totalChecked = 1
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
+
     const newErrors: { title?: string; description?: string } = {};
     if (!title.trim()) newErrors.title = 'Title is required.';
     if (!description.trim()) newErrors.description = 'Description is required.';
@@ -59,22 +59,20 @@ export default function ContributionForm({ onSubmit, isLoading, totalChecked = 1
         <button
           type="button"
           onClick={() => setType('issue')}
-          className={`flex-1 py-4 px-6 transition-colors text-center uppercase tracking-wider ${
-            type === 'issue'
-              ? 'border-b-2 border-primary text-primary bg-surface-container-low'
-              : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest'
-          }`}
+          className={`flex-1 py-4 px-6 transition-colors text-center uppercase tracking-wider ${type === 'issue'
+            ? 'border-b-2 border-primary text-primary bg-surface-container-low'
+            : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest'
+            }`}
         >
           New Issue
         </button>
         <button
           type="button"
           onClick={() => setType('pull_request')}
-          className={`flex-1 py-4 px-6 transition-colors text-center uppercase tracking-wider ${
-            type === 'pull_request'
-              ? 'border-b-2 border-primary text-primary bg-surface-container-low'
-              : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest'
-          }`}
+          className={`flex-1 py-4 px-6 transition-colors text-center uppercase tracking-wider ${type === 'pull_request'
+            ? 'border-b-2 border-primary text-primary bg-surface-container-low'
+            : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-lowest'
+            }`}
         >
           Pull Request
         </button>
@@ -96,9 +94,8 @@ export default function ContributionForm({ onSubmit, isLoading, totalChecked = 1
             placeholder={type === 'issue' ? "e.g., Fix NPE in artifact retrieval" : "e.g., Implement Kafka Storage Backend"}
             disabled={isLoading}
             required
-            className={`w-full bg-black border text-primary font-mono text-[14px] px-4 py-3 focus:outline-none focus:border-primary transition-colors rounded-none placeholder-surface-variant ${
-              errors.title ? 'border-red-500' : 'border-surface-variant'
-            }`}
+            className={`w-full bg-black border text-primary font-mono text-[14px] px-4 py-3 focus:outline-none focus:border-primary transition-colors rounded-none placeholder-surface-variant ${errors.title ? 'border-red-500' : 'border-surface-variant'
+              }`}
           />
           {errors.title && <p className="text-xs text-red-500 font-mono">{errors.title}</p>}
         </div>
@@ -122,9 +119,8 @@ export default function ContributionForm({ onSubmit, isLoading, totalChecked = 1
               disabled={isLoading}
               required
               rows={12}
-              className={`w-full h-full min-h-[300px] bg-black border text-primary font-mono text-[12px] px-4 pl-14 py-3 focus:outline-none focus:border-primary transition-colors rounded-none resize-y leading-relaxed ${
-                errors.description ? 'border-red-500' : 'border-surface-variant'
-              }`}
+              className={`w-full h-full min-h-[300px] bg-black border text-primary font-mono text-[12px] px-4 pl-14 py-3 focus:outline-none focus:border-primary transition-colors rounded-none resize-y leading-relaxed ${errors.description ? 'border-red-500' : 'border-surface-variant'
+                }`}
             />
           </div>
           {errors.description && <p className="text-xs text-red-500 font-mono">{errors.description}</p>}
@@ -134,21 +130,17 @@ export default function ContributionForm({ onSubmit, isLoading, totalChecked = 1
       {/* Footer Submit & Status */}
       <div className="p-6 border-t border-surface-variant bg-surface-container-lowest flex items-center justify-between">
         <div className="flex items-center gap-3 text-on-surface-variant font-mono text-[12px]">
-          <span className={`material-symbols-outlined text-[16px] ${isLoading ? 'animate-spin' : ''}`}>
-            {isLoading ? 'sync' : 'database'}
-          </span>
           <span>
             {isLoading ? 'Scanning repository...' : `Checking against Apicurio registry`}
           </span>
         </div>
-        
+
         <button
           type="submit"
           disabled={isLoading}
           className="bg-primary text-black font-mono text-[11px] uppercase tracking-widest px-8 py-4 hover:bg-neutral-200 transition-colors rounded-none flex items-center gap-2 font-bold disabled:opacity-50 disabled:cursor-not-allowed"
         >
           <span>{isLoading ? 'Analyzing...' : 'Run Analysis'}</span>
-          <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
         </button>
       </div>
     </form>
