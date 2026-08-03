@@ -1,6 +1,10 @@
 import React from 'react';
 
-export default function Navbar() {
+interface NavbarProps {
+  onChangeApiKey: () => void;
+}
+
+export default function Navbar({ onChangeApiKey }: NavbarProps) {
   return (
     <header className="fixed top-0 w-full z-50 bg-background border-b border-outline-variant h-14">
       <div className="flex items-center justify-between h-full px-6 w-full">
@@ -14,7 +18,6 @@ export default function Navbar() {
             Apicurio Scout
           </span>
           <div className="flex items-center gap-2 font-mono text-[12px] bg-surface-container px-2 py-0.5 border border-outline-variant rounded-DEFAULT text-on-surface-variant">
-            <span className="material-symbols-outlined text-[14px]">account_tree</span>
             Apicurio/apicurio-registry
             <span className="text-outline">|</span>
             <span className="text-primary">main</span>
@@ -23,6 +26,14 @@ export default function Navbar() {
           </div>
         </div>
 
+        <div className="flex items-center">
+          <button
+            onClick={onChangeApiKey}
+            className="border border-outline-variant hover:border-primary text-on-surface-variant hover:text-primary transition-all font-mono text-[11px] uppercase tracking-widest px-3 py-1.5 rounded-none flex items-center gap-1.5 hover:bg-surface-container-low cursor-pointer"
+          >
+            Change API Key
+          </button>
+        </div>
       </div>
     </header>
   );

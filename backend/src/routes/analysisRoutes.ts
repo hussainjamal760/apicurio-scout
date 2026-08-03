@@ -28,7 +28,8 @@ router.post('/analyze', async (req: Request, res: Response) => {
     const { candidates, totalChecked, totalIssues, totalPRs } = await getTopCandidates(proposed);
 
     // 2. Perform AI similarity search
-    const report = await analyzeSimilarity(proposed, candidates);
+    const customApiKey = req.headers['x-groq-api-key'] as string | undefined;
+    const report = await analyzeSimilarity(proposed, candidates, customApiKey);
 
     // 3. Match full metadata for the final UI report
     const matches = candidates.map(c => {

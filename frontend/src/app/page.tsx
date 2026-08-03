@@ -1,9 +1,10 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navbar from '../components/Navbar';
 import ContributionForm from '../features/scout/components/ContributionForm';
 import AnalysisReport from '../features/scout/components/AnalysisReport';
+import ApiKeyModal from '../features/scout/components/ApiKeyModal';
 import { analyzeSimilarity } from '../features/scout/api/analyze';
 import { AnalyzeRequest, AnalyzeResponse } from '../features/scout/types';
 
@@ -12,12 +13,35 @@ export default function Home() {
   const [report, setReport] = useState<AnalyzeResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const [apiKey, setApiKey] = useState('');
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+    const stored = localStorage.getItem('groq_api_key') || '';
+    setApiKey(stored);
+    if (!stored) {
+      setIsModalOpen(true);
+    }
+  }, []);
+
+  const handleSaveApiKey = (key: string) => {
+    localStorage.setItem('groq_api_key', key);
+    setApiKey(key);
+    setIsModalOpen(false);
+  };
+
   const handleAnalyze = async (payload: AnalyzeRequest) => {
+    if (!apiKey) {
+      setIsModalOpen(true);
+      return;
+    }
     setIsLoading(true);
     setReport(null);
     setError(null);
     try {
-      const data = await analyzeSimilarity(payload);
+      const data = await analyzeSimilarity(payload, apiKey);
       setReport(data);
     } catch (err: any) {
       console.error(err);
@@ -29,7 +53,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-surface text-on-surface flex flex-col font-sans">
-      <Navbar />
+      <Navbar onChangeApiKey={() => setIsModalOpen(true)} />
 
       <main className="pt-14 w-full bg-background min-h-screen flex flex-col">
         {/* Hero Banner Area */}
@@ -104,11 +128,20 @@ export default function Home() {
           )}
         </div>
 
-        {/* Footer Disclaimer */}
         <div className="py-6 px-8 text-center text-[10px] text-on-surface-variant/40 bg-black">
           Scout matches are probabilistic. Always verify manually against the official GitHub issues list before making final decisions.
         </div>
       </main>
+
+      {isClient && (
+        <ApiKeyModal
+          isOpen={isModalOpen}
+          currentKey={apiKey}
+          onSave={handleSaveApiKey}
+          onClose={() => setIsModalOpen(false)}
+          isForceInput={!apiKey}
+        />
+      )}
     </div>
   );
 }

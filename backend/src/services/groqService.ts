@@ -3,7 +3,6 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const apiKey = process.env.GROQ_API_KEY;
-const groq = new Groq({ apiKey });
 
 export interface GroqReport {
   classification: 'LIKELY_DUPLICATE' | 'STRONGLY_RELATED' | 'POSSIBLY_RELATED' | 'NO_SIGNIFICANT_OVERLAP';
@@ -21,10 +20,12 @@ export interface GroqReport {
 
 export async function analyzeSimilarity(
   proposed: { type: 'issue' | 'pull_request'; title: string; description: string },
-  candidates: { number: number; type: 'issue' | 'pull_request'; title: string; body: string }[]
+  candidates: { number: number; type: 'issue' | 'pull_request'; title: string; body: string }[],
+  customApiKey?: string
 ): Promise<GroqReport> {
-  if (!apiKey) {
-    throw new Error('GROQ_API_KEY environment variable is not configured.');
+  const activeKey = customApiKey || apiKey;
+  if (!activeKey) {
+    throw new Error('Groq API key is not configured. Please provide your Groq API key.');
   }
 
   // If there are no candidates, return NO_SIGNIFICANT_OVERLAP immediately without calling Groq
@@ -78,7 +79,9 @@ Respond ONLY with a strict JSON object with this format:
 }
 `;
 
-  const chatCompletion = await groq.chat.completions.create({
+  const groqClient = new Groq({ apiKey: activeKey });
+
+  const chatCompletion = await groqClient.chat.completions.create({
     messages: [
       {
         role: 'system',

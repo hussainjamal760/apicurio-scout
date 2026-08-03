@@ -1,13 +1,19 @@
 import { AnalyzeRequest, AnalyzeResponse } from '../types';
 
-export async function analyzeSimilarity(payload: AnalyzeRequest): Promise<AnalyzeResponse> {
+export async function analyzeSimilarity(payload: AnalyzeRequest, apiKey?: string): Promise<AnalyzeResponse> {
   const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:3001';
   
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
+
+  if (apiKey) {
+    headers['x-groq-api-key'] = apiKey;
+  }
+
   const response = await fetch(`${backendUrl}/api/analyze`, {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
+    headers,
     body: JSON.stringify(payload),
   });
 
