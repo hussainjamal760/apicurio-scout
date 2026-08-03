@@ -26,27 +26,38 @@ export function calculateKeywordScore(
   proposed: { title: string; description: string },
   candidate: { title: string; description: string }
 ): number {
-  const proposedWords = new Set([...tokenize(proposed.title), ...tokenize(proposed.description)]);
-  if (proposedWords.size === 0) return 0;
+  const propTitleSet = new Set(tokenize(proposed.title));
+  const propDescSet = new Set(tokenize(proposed.description));
+  const candTitleSet = new Set(tokenize(candidate.title));
+  const candDescSet = new Set(tokenize(candidate.description));
 
-  const candidateWords = [...tokenize(candidate.title), ...tokenize(candidate.description)];
-  
-  let matchCount = 0;
-  for (const word of candidateWords) {
-    if (proposedWords.has(word)) {
-      matchCount++;
+  let score = 0;
+
+  // Title to Title match (Very High weight)
+  for (const word of candTitleSet) {
+    if (propTitleSet.has(word)) {
+      score += 15;
     }
   }
 
-  // Weight title matches higher
-  const proposedTitleWords = new Set(tokenize(proposed.title));
-  const candidateTitleWords = tokenize(candidate.title);
-  let titleMatchCount = 0;
-  for (const word of candidateTitleWords) {
-    if (proposedTitleWords.has(word)) {
-      titleMatchCount++;
+  // Title to Description / Description to Title match (Medium weight)
+  for (const word of candTitleSet) {
+    if (propDescSet.has(word)) {
+      score += 4;
+    }
+  }
+  for (const word of candDescSet) {
+    if (propTitleSet.has(word)) {
+      score += 4;
     }
   }
 
-  return matchCount + titleMatchCount * 2;
+  // Description to Description match (Low weight)
+  for (const word of candDescSet) {
+    if (propDescSet.has(word)) {
+      score += 1;
+    }
+  }
+
+  return score;
 }

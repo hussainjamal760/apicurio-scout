@@ -39,7 +39,8 @@ router.post('/analyze', async (req: Request, res: Response) => {
         title: c.title,
         url: c.html_url,
         score: c.score,
-        relevance: matchDetails ? matchDetails.relevance : 'none'
+        relevance: matchDetails ? matchDetails.relevance : 'none',
+        state: c.state
       };
     }).filter(c => c.relevance !== 'none' || c.score > 5); // Keep if Groq matched it or if it has keywords overlap
 

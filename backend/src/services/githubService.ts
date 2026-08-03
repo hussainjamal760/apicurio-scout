@@ -8,6 +8,7 @@ export interface GitHubItem {
   html_url: string;
   type: 'issue' | 'pull_request';
   updated_at: string;
+  state: 'open' | 'closed';
 }
 
 export async function fetchRecentWork(): Promise<GitHubItem[]> {
@@ -15,7 +16,7 @@ export async function fetchRecentWork(): Promise<GitHubItem[]> {
   thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
   const dateStr = thirtyDaysAgo.toISOString().split('T')[0];
 
-  const query = `repo:Apicurio/apicurio-registry is:open updated:>=${dateStr}`;
+  const query = `repo:Apicurio/apicurio-registry updated:>=${dateStr}`;
   const url = `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&per_page=100`;
 
   const headers: Record<string, string> = {
@@ -42,6 +43,7 @@ export async function fetchRecentWork(): Promise<GitHubItem[]> {
     body: item.body || '',
     html_url: item.html_url,
     type: item.pull_request ? 'pull_request' : 'issue',
-    updated_at: item.updated_at
+    updated_at: item.updated_at,
+    state: item.state === 'open' ? 'open' : 'closed'
   }));
 }

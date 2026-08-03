@@ -11,6 +11,7 @@ export interface MatchedItem {
   url: string;
   score: number;
   relevance: 'high' | 'medium' | 'low' | 'none';
+  state: 'open' | 'closed';
 }
 
 export interface GroqReport {

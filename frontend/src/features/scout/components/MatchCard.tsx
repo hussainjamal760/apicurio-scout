@@ -31,6 +31,13 @@ export default function MatchCard({ match }: MatchCardProps) {
           }`}>
             {match.type === 'pull_request' ? 'PR' : 'Issue'}
           </span>
+          <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border ${
+            match.state === 'open'
+              ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-450'
+              : 'bg-zinc-950/40 border-zinc-800 text-zinc-500'
+          }`}>
+            {match.state}
+          </span>
           {match.relevance !== 'none' && (
             <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border ${getRelevanceStyles(match.relevance)}`}>
               {match.relevance} match
