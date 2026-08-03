@@ -6,60 +6,62 @@ interface MatchCardProps {
 }
 
 export default function MatchCard({ match }: MatchCardProps) {
-  const getRelevanceStyles = (relevance: string) => {
+  const isPr = match.type === 'pull_request';
+  
+  const getStateColor = (state: string) => {
+    return state === 'open' 
+      ? 'border-emerald-500/30 text-emerald-400 bg-emerald-500/5' 
+      : 'border-outline-variant text-on-surface-variant bg-zinc-950/40';
+  };
+
+  const getRelevanceColor = (relevance: string) => {
     switch (relevance) {
       case 'high':
-        return 'bg-red-500/10 border-red-500/20 text-red-400';
+        return 'text-red-400';
       case 'medium':
-        return 'bg-amber-500/10 border-amber-500/20 text-amber-400';
+        return 'text-amber-400';
       case 'low':
-        return 'bg-yellow-500/5 border-yellow-500/10 text-yellow-500';
+        return 'text-yellow-500';
       default:
-        return 'bg-zinc-800/30 border-zinc-700/30 text-zinc-400';
+        return 'text-zinc-400';
     }
   };
 
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl border border-zinc-800 bg-zinc-950/20 p-4 transition-all hover:border-zinc-700 hover:bg-zinc-900/30">
-      <div className="space-y-1.5 flex-1 min-w-0">
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs font-mono text-zinc-500">#{match.number}</span>
-          <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border ${
-            match.type === 'pull_request' 
-              ? 'bg-purple-500/10 border-purple-500/20 text-purple-400' 
-              : 'bg-indigo-500/10 border-indigo-500/20 text-indigo-400'
-          }`}>
-            {match.type === 'pull_request' ? 'PR' : 'Issue'}
-          </span>
-          <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border ${
-            match.state === 'open'
-              ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-450'
-              : 'bg-zinc-950/40 border-zinc-800 text-zinc-500'
-          }`}>
+    <a 
+      href={match.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center gap-4 px-8 py-4 hover:bg-surface-container-lowest transition-colors group cursor-pointer border-b border-surface-variant last:border-b-0"
+    >
+      {/* Left Block Badge */}
+      <div className="w-12 h-12 flex-shrink-0 flex flex-col items-center justify-center border border-surface-variant bg-surface-dim font-mono text-[11px] text-on-surface-variant group-hover:border-primary transition-colors">
+        <span className="text-[9px] uppercase tracking-wider">{isPr ? 'PR' : 'ISSUE'}</span>
+        <span className="text-primary font-bold">#{match.number}</span>
+      </div>
+
+      {/* Middle Text Info */}
+      <div className="flex flex-col flex-1 min-w-0">
+        <div className="flex items-center gap-3 mb-1">
+          <span className={`border text-[9px] uppercase px-1.5 py-0.5 font-mono ${getStateColor(match.state)}`}>
             {match.state}
           </span>
-          {match.relevance !== 'none' && (
-            <span className={`text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded border ${getRelevanceStyles(match.relevance)}`}>
-              {match.relevance} match
-            </span>
-          )}
+          <h5 className="font-semibold text-[15px] text-primary truncate">
+            {match.title}
+          </h5>
         </div>
-        <h4 className="font-medium text-zinc-200 text-sm truncate">{match.title}</h4>
+        <div className="font-mono text-[11px] text-on-surface-variant truncate">
+          Matched via Scout AI • Relevance: <span className={`${getRelevanceColor(match.relevance)} font-bold`}>{match.relevance}</span>
+        </div>
       </div>
-      <div className="flex items-center gap-3">
-        <div className="text-right hidden sm:block">
-          <div className="text-[10px] text-zinc-500 uppercase tracking-wider">Similarity Score</div>
-          <div className="text-sm font-semibold text-zinc-300">{match.score}</div>
-        </div>
-        <a
-          href={match.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex h-9 items-center justify-center rounded-lg border border-zinc-800 bg-zinc-900 px-3 text-xs font-medium text-zinc-300 transition-colors hover:border-zinc-700 hover:text-white"
-        >
+
+      {/* Right Score Block */}
+      <div className="flex flex-col items-end gap-1 flex-shrink-0">
+        <div className="font-mono text-[12px] text-primary">Score: {match.score}</div>
+        <span className="opacity-0 group-hover:opacity-100 font-mono text-[10px] text-primary border-b border-primary uppercase tracking-widest transition-all">
           View on GitHub
-        </a>
+        </span>
       </div>
-    </div>
+    </a>
   );
 }

@@ -28,80 +28,85 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col font-sans selection:bg-indigo-500/30 selection:text-indigo-200">
+    <div className="min-h-screen bg-surface text-on-surface flex flex-col font-sans">
       <Navbar />
 
-      {/* Decorative background grid/gradients */}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,#1f1f2e_1px,transparent_1px),linear-gradient(to_bottom,#1f1f2e_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-[0.15]" />
-      <div className="absolute top-0 left-1/4 right-1/4 h-[300px] bg-indigo-500/10 blur-[120px] -z-10 rounded-full" />
-
-      <main className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
-        {/* Hero Section */}
-        <div className="text-center space-y-4 max-w-2xl mx-auto">
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-zinc-100 via-zinc-200 to-indigo-300 bg-clip-text text-transparent sm:leading-tight">
-            Apicurio Contribution Scout
-          </h1>
-          <p className="text-base text-zinc-400 max-w-lg mx-auto leading-relaxed">
-            Check for duplicate or overlapping pull requests and issues on the Apicurio Registry repository before writing code.
-          </p>
+      <main className="pt-14 w-full bg-background min-h-screen flex flex-col">
+        {/* Hero Banner Area */}
+        <div className="px-8 pt-12 pb-8 border-b border-surface-variant flex flex-col gap-6 bg-black">
+          <div className="flex items-center gap-4 text-on-surface-variant font-mono text-[11px] uppercase tracking-[0.2em]">
+            <span className="material-symbols-outlined text-[16px]">radar</span>
+            <span>Apicurio Intelligence</span>
+          </div>
+          <div className="flex flex-col gap-2">
+            <h1 className="font-semibold text-3xl text-primary uppercase tracking-tight">
+              Check before you contribute
+            </h1>
+            <p className="text-[16px] text-on-surface-variant max-w-2xl leading-relaxed">
+              Analyze your proposed issue or pull request against existing Apicurio work. Avoid duplicates, identify related context, and streamline the maintainer review process.
+            </p>
+          </div>
         </div>
 
-        {/* Input Form */}
-        <div className="max-w-2xl mx-auto w-full">
+        {/* Form and Results Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-0 flex-1 border-b border-surface-variant">
           <ContributionForm onSubmit={handleAnalyze} isLoading={isLoading} />
+
+          {/* Right Column: Loading, Error, Results, or Empty state */}
+          {isLoading ? (
+            <div className="col-span-1 lg:col-span-7 flex flex-col bg-black min-h-[500px] items-center justify-center p-8 text-center relative border-b lg:border-b-0 border-surface-variant">
+              <div className="flex flex-col items-center gap-4">
+                <span className="material-symbols-outlined text-[48px] text-primary animate-spin">
+                  sync
+                </span>
+                <div className="space-y-1">
+                  <h3 className="font-mono text-[12px] text-primary uppercase tracking-wider">
+                    Analyzing Contributions
+                  </h3>
+                  <p className="text-[12px] text-on-surface-variant max-w-xs leading-relaxed">
+                    Checking titles, scoring keyword overlap sets, and querying semantic AI matches on Groq...
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : error ? (
+            <div className="col-span-1 lg:col-span-7 flex flex-col bg-black min-h-[500px] items-center justify-center p-8 text-center border-b lg:border-b-0 border-surface-variant">
+              <div className="flex flex-col items-center gap-4 max-w-md">
+                <span className="material-symbols-outlined text-[48px] text-error">
+                  warning
+                </span>
+                <div className="space-y-2">
+                  <h3 className="font-mono text-[12px] text-error uppercase tracking-wider">
+                    Analysis Failed
+                  </h3>
+                  <p className="text-[13px] text-on-surface-variant leading-relaxed">
+                    {error}
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : report ? (
+            <AnalysisReport data={report} />
+          ) : (
+            <div className="col-span-1 lg:col-span-7 flex flex-col bg-black min-h-[500px] items-center justify-center p-8 text-center border-b lg:border-b-0 border-surface-variant">
+              <div className="flex flex-col items-center gap-3 max-w-xs text-on-surface-variant">
+                <span className="material-symbols-outlined text-[36px] text-outline-variant">
+                  terminal
+                </span>
+                <p className="font-mono text-[11px] uppercase tracking-wider">
+                  Awaiting analysis
+                </p>
+                <p className="text-[12px] leading-relaxed">
+                  Enter your contribution title and details on the left, then run the analyzer to see results.
+                </p>
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* Error state */}
-        {error && (
-          <div className="max-w-2xl mx-auto w-full rounded-xl border border-red-500/20 bg-red-500/5 p-4 text-sm text-red-400 flex items-start gap-3">
-            <svg className="h-5 w-5 shrink-0 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-            </svg>
-            <div className="space-y-1">
-              <span className="font-semibold">Analysis Failed</span>
-              <p className="text-red-300/80 leading-relaxed">{error}</p>
-            </div>
-          </div>
-        )}
-
-        {/* Loading state message (custom placeholder) */}
-        {isLoading && (
-          <div className="max-w-2xl mx-auto w-full py-12 flex flex-col items-center justify-center gap-4 text-center">
-            <div className="relative flex h-16 w-16">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-16 w-16 bg-gradient-to-tr from-indigo-500 to-purple-600 shadow-xl shadow-indigo-500/30 flex items-center justify-center font-bold text-lg text-white">
-                AS
-              </span>
-            </div>
-            <div className="space-y-1">
-              <h3 className="font-semibold text-zinc-200">Analyzing Apicurio Repositories</h3>
-              <p className="text-xs text-zinc-400 max-w-xs">
-                Scanning the last 30 days of issues and PRs, filtering relevance, and conducting semantic AI matching...
-              </p>
-            </div>
-          </div>
-        )}
-
-        {/* Results Report */}
-        {report && (
-          <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-300">
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center" aria-hidden="true">
-                <div className="w-full border-t border-zinc-800" />
-              </div>
-              <div className="relative flex justify-center">
-                <span className="bg-zinc-950 px-3 text-xs font-semibold text-zinc-500 uppercase tracking-widest">
-                  Analysis Complete
-                </span>
-              </div>
-            </div>
-            <AnalysisReport data={report} />
-          </div>
-        )}
-
-        {/* Disclaimer */}
-        <div className="text-center text-[10px] text-zinc-600 max-w-md mx-auto pt-8 border-t border-zinc-900/60">
-          Scout matches are probabilistic. Always verify manually against the official GitHub issues list before making final design decisions.
+        {/* Footer Disclaimer */}
+        <div className="py-6 px-8 text-center text-[10px] text-on-surface-variant/40 bg-black">
+          Scout matches are probabilistic. Always verify manually against the official GitHub issues list before making final decisions.
         </div>
       </main>
     </div>

@@ -2,28 +2,38 @@ import React from 'react';
 
 export default function Navbar() {
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-zinc-800 bg-zinc-950/80 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 font-bold text-white shadow-lg shadow-indigo-500/20">
-            A
-          </div>
-          <div>
-            <span className="font-semibold text-zinc-100 tracking-tight">Apicurio</span>
-            <span className="ml-1 text-sm font-medium text-indigo-400 px-1.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20">Scout</span>
+    <header className="fixed top-0 w-full z-50 bg-background border-b border-outline-variant h-14">
+      <div className="flex items-center justify-between h-full px-6 w-full">
+        <div className="flex items-center gap-4">
+          <img 
+            alt="Apicurio Scout Logo" 
+            className="h-6 w-auto object-contain" 
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAu2TfeE4fvTvS41n-FkfHaXog0Gt9BB2zmsmGHJJjzVp-ypKcSFIYLYulZnaYzShxZdB5sbSy9m1DUpa7kKhS03Hes2XDG7YfzaHGaw5K9jPIzaN_rDDs8MeXK-hcqTR6alJkyUbZNvvrG-16mZX0dY1HnsP4bWqXt82nHQ12qQ0nhBUbXmV3LIMbpxGmB2BWaBfHPNUloq59s8rmSowxznKI29A5utu1zZJYjlKNhrWzDPlS7kfvM"
+          />
+          <span className="font-semibold text-[18px] tracking-tight border-r border-outline-variant pr-4 mr-4 text-primary">
+            Contribution Scout
+          </span>
+          <div className="flex items-center gap-2 font-mono text-[12px] bg-surface-container px-2 py-0.5 border border-outline-variant rounded-DEFAULT text-on-surface-variant">
+            <span className="material-symbols-outlined text-[14px]">account_tree</span>
+            Apicurio/apicurio-registry
+            <span className="text-outline">|</span>
+            <span className="text-primary">main</span>
+            <span className="text-outline">:</span>
+            <span>active</span>
           </div>
         </div>
-        <div className="flex items-center gap-4">
-          <a
-            href="https://github.com/Apicurio/apicurio-registry"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs font-medium text-zinc-400 hover:text-zinc-200 transition-colors"
-          >
-            Apicurio Registry
-          </a>
+        
+        <div className="flex items-center gap-6">
+          <nav className="flex items-center gap-6 mr-4 font-mono text-[11px] uppercase tracking-wider">
+            <a className="text-primary border-b-2 border-primary py-4" href="#">Analyzer</a>
+            <a className="text-on-surface-variant hover:text-on-surface transition-colors py-4" href="#">History</a>
+            <a className="text-on-surface-variant hover:text-on-surface transition-colors py-4" href="#">Documentation</a>
+          </nav>
+          <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+            <span className="material-symbols-outlined text-on-primary text-[18px]">person</span>
+          </div>
         </div>
       </div>
-    </nav>
+    </header>
   );
 }
