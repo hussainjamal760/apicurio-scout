@@ -77,7 +77,7 @@ Since tum aaj raat complete karna chahte ho:
 
 | Layer          | Technology                       |
 | -------------- | -------------------------------- |
-| Frontend       | React + Vite                     |
+| Frontend       | Next js                  |
 | Styling        | Tailwind CSS                     |
 | Backend        | Node.js + Express                |
 | GitHub data    | GitHub REST/Search API           |

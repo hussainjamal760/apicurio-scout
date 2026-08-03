@@ -1,0 +1,26 @@
+import { AnalyzeRequest, AnalyzeResponse } from '../types';
+
+export async function analyzeSimilarity(payload: AnalyzeRequest): Promise<AnalyzeResponse> {
+  const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:3001';
+  
+  const response = await fetch(`${backendUrl}/api/analyze`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text();
+    let parsedError;
+    try {
+      parsedError = JSON.parse(errorText);
+    } catch {
+      // ignore
+    }
+    throw new Error(parsedError?.error || `Request failed: ${response.statusText}`);
+  }
+
+  return response.json();
+}
