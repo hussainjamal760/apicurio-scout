@@ -21,22 +21,19 @@ export default function Home() {
     setIsClient(true);
     const stored = localStorage.getItem('groq_api_key') || '';
     setApiKey(stored);
-    if (!stored) {
-      setIsModalOpen(true);
-    }
   }, []);
 
   const handleSaveApiKey = (key: string) => {
-    localStorage.setItem('groq_api_key', key);
+    if (key) {
+      localStorage.setItem('groq_api_key', key);
+    } else {
+      localStorage.removeItem('groq_api_key');
+    }
     setApiKey(key);
     setIsModalOpen(false);
   };
 
   const handleAnalyze = async (payload: AnalyzeRequest) => {
-    if (!apiKey) {
-      setIsModalOpen(true);
-      return;
-    }
     setIsLoading(true);
     setReport(null);
     setError(null);
@@ -95,17 +92,46 @@ export default function Home() {
             </div>
           ) : error ? (
             <div className="col-span-1 lg:col-span-7 flex flex-col bg-black min-h-[500px] items-center justify-center p-8 text-center border-b lg:border-b-0 border-surface-variant">
-              <div className="flex flex-col items-center gap-4 max-w-md">
-                <span className="material-symbols-outlined text-[48px] text-error">
-                  warning
-                </span>
-                <div className="space-y-2">
-                  <h3 className="font-mono text-[12px] text-error uppercase tracking-wider">
-                    Analysis Failed
-                  </h3>
-                  <p className="text-[13px] text-on-surface-variant leading-relaxed">
-                    {error}
+              <div className="flex flex-col items-center gap-4 max-w-md bg-surface-container-low border border-outline-variant p-6 text-left">
+                <div className="flex items-center gap-3 text-error font-mono text-[12px] uppercase tracking-wider">
+                  <span className="material-symbols-outlined text-[24px]">
+                    error
+                  </span>
+                  <span>Analysis Error</span>
+                </div>
+
+                <p className="text-[13px] text-on-surface-variant leading-relaxed">
+                  {error}
+                </p>
+
+                <div className="w-full bg-black/60 border border-primary/30 p-4 flex flex-col gap-2.5 mt-2">
+                  <div className="flex items-center gap-2 text-primary font-mono text-[12px] uppercase tracking-wider">
+                    <span className="material-symbols-outlined text-[16px]">key</span>
+                    <span>Generate Free Groq API Key</span>
+                  </div>
+                  <p className="text-[12px] text-on-surface-variant leading-relaxed">
+                    If default rate limit is reached, generate your free personal Groq API key in under 1 minute:
                   </p>
+                  <a
+                    href="https://console.groq.com/keys"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary hover:underline font-mono text-[12px] break-all font-semibold"
+                  >
+                    https://console.groq.com/keys
+                  </a>
+                  <p className="text-[11px] text-on-surface-variant/70 italic">
+                    API key generate krlo free wali, 1 mint se kam time lagyga!
+                  </p>
+                </div>
+
+                <div className="flex items-center justify-end w-full pt-2">
+                  <button
+                    onClick={() => setIsModalOpen(true)}
+                    className="bg-primary text-black hover:bg-neutral-200 px-5 py-2 text-xs font-mono uppercase tracking-widest font-bold transition-colors rounded-none cursor-pointer"
+                  >
+                    Enter API Key
+                  </button>
                 </div>
               </div>
             </div>
@@ -139,7 +165,7 @@ export default function Home() {
           currentKey={apiKey}
           onSave={handleSaveApiKey}
           onClose={() => setIsModalOpen(false)}
-          isForceInput={!apiKey}
+          isForceInput={false}
         />
       )}
     </div>

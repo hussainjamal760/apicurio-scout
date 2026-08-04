@@ -19,13 +19,16 @@ export async function analyzeSimilarity(payload: AnalyzeRequest, apiKey?: string
 
   if (!response.ok) {
     const errorText = await response.text();
-    let parsedError;
+    let parsedError: { error?: string; code?: string } | undefined;
     try {
       parsedError = JSON.parse(errorText);
     } catch {
       // ignore
     }
-    throw new Error(parsedError?.error || `Request failed: ${response.statusText}`);
+    const errObj: any = new Error(parsedError?.error || `Request failed: ${response.statusText}`);
+    errObj.status = response.status;
+    errObj.isRateLimit = response.status === 429 || parsedError?.code === 'RATE_LIMIT_EXCEEDED';
+    throw errObj;
   }
 
   return response.json();

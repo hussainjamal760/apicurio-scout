@@ -59,9 +59,25 @@ router.post('/analyze', async (req: Request, res: Response) => {
     });
   } catch (error: any) {
     console.error('Error in /api/analyze:', error);
-    return res.status(500).json({
+    const status = error.status || error.statusCode || 500;
+    const errorMessage = error.message || '';
+    const isRateLimit =
+      status === 429 ||
+      errorMessage.toLowerCase().includes('rate limit') ||
+      errorMessage.toLowerCase().includes('quota') ||
+      errorMessage.includes('429');
+
+    if (isRateLimit) {
+      return res.status(429).json({
+        success: false,
+        code: 'RATE_LIMIT_EXCEEDED',
+        error: 'Groq API rate limit or quota exceeded. Please provide your personal Groq API key to continue.'
+      });
+    }
+
+    return res.status(status >= 400 && status < 600 ? status : 500).json({
       success: false,
-      error: error.message || 'Internal Server Error'
+      error: errorMessage || 'Internal Server Error'
     });
   }
 });
